@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# YouTube Comment Finder
 
-## Getting Started
+Search any public YouTube video's comments by keyword. Results stream in real time via Server-Sent Events — no YouTube Data API key required.
 
-First, run the development server:
+## Stack
+
+- **Next.js** (App Router) — frontend + API routes
+- **JavaScript** — no TypeScript
+- **Tailwind CSS** — styling
+- **[youtubei.js](https://github.com/LuanRT/YouTube.js)** — Innertube client (no quota)
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000), paste a YouTube URL, enter a keyword, and click **Search comments**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## API
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Endpoint | Description |
+|----------|-------------|
+| `GET /api/video?id=VIDEO_ID` | Video title, thumbnail, comment count |
+| `GET /api/search?videoId=…&q=…&sort=newest\|top` | SSE stream: `match`, `progress`, `done`, `failed` |
 
-## Learn More
+## Deploy (Vercel)
 
-To learn more about Next.js, take a look at the following resources:
+1. Push to GitHub
+2. Import the repo in [Vercel](https://vercel.com)
+3. Deploy — **no environment variables** required
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Search routes use `runtime = nodejs` and `maxDuration = 60` for streaming within hobby limits.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
